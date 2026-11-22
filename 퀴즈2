@@ -1,0 +1,234 @@
+//2번 
+#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int sub(int a, int b) {
+    return a - b;
+}
+
+int main(void) {
+    int a = 11, b = 22;
+    int (*calc[2])(int, int) = {add, sub};
+
+    printf("덧셈: %d\n", calc[0](a, b));
+    printf("뺄셈: %d\n", calc[1](a, b));
+
+    return 0;
+}
+// 뺄셈 함수를 추가하고 함수 포인터 배열을 사용하여 여러 연산을 선택적으로 실행할 수 있도록 개선
+
+//3번
+#include <stdio.h>
+
+int main(void) {
+    int a[3][4] = {
+        {1, 2, 3, 4},
+        {5, 6, 7, 8},
+        {9, 10, 11, 12}
+    };
+
+    int sum = 0;
+
+    for (int i = 0; i < 3; i++) {
+        int rowSum = 0;
+
+        for (int j = 0; j < 4; j++) {
+            rowSum += a[i][j];
+        }
+
+        printf("%d행 합계: %d\n", i + 1, rowSum);
+        sum += rowSum;
+    }
+
+    printf("전체 합계: %d\n", sum);
+
+    return 0;
+}
+//행의 합계를 별도로 계산하여 출력하도록 개선
+
+//4번
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+
+struct S {
+    int k, e, m;
+};
+
+int main(void) {
+    struct S a[2] = {{80, 90, 85}, {70, 75, 95}};
+    FILE *p = fopen("my.bin", "wb");
+
+    if (p == NULL) return 1;
+
+    fwrite(a, sizeof(struct S), 2, p);
+    fclose(p);
+
+    return 0;
+}
+// 파일 열기에 실패할 경우 프로그램을 종료하도록 NULL 검사 기능을 추가
+
+//5번
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+
+struct S {
+    int k, e, m;
+};
+
+int main(void) {
+    struct S a[2];
+    FILE *p = fopen("my.bin", "rb");
+
+    if (p == NULL) return 1;
+
+    fread(a, sizeof(struct S), 2, p);
+    fclose(p);
+
+    for (int i = 0; i < 2; i++)
+        printf("개인%d: %.2f\n", i + 1,
+            (a[i].k + a[i].e + a[i].m) / 3.0);
+
+    printf("과목1: %.2f, 과목2: %.2f, 과목3: %.2f\n",
+        (a[0].k + a[1].k) / 2.0,
+        (a[0].e + a[1].e) / 2.0,
+        (a[0].m + a[1].m) / 2.0);
+
+    return 0;
+}
+
+//개인별 평균을 반복문으로 출력하도록 변경하여 중복 코드정리
+
+//6번
+
+#include <stdio.h>
+
+int main(void) {
+    int a[] = {2, 4, 1, 5, 3}, i, j, t;
+    int n = sizeof(a) / sizeof(a[0]);
+
+    for (i = 0; i < n - 1; i++)
+        for (j = 0; j < n - 1 - i; j++)
+            if (a[j] > a[j + 1]) {
+                t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+//배열 크기가 달라져도 정렬할 수 있도록 개선
+
+//7번
+
+#include <stdio.h>
+
+int main(void) {
+    int a = 22, b = 33;
+    int sum = a + b;
+
+    printf("합계: %d\n", sum);
+    printf("평균: %.2f\n", sum / 2.0);
+
+    return 0;
+}
+
+//
+
+//8번
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char *argv[]) {
+    if (argc != 3) return 1;
+
+    int a = atoi(argv[1]);
+    int b = atoi(argv[2]);
+
+    printf("합계: %d\n", a + b);
+    printf("평균: %.2f\n", (a + b) / 2.0);
+
+    return 0;
+}
+
+//
+
+//9번
+
+#include <stdio.h>
+
+int main(void) {
+    int sum = 0;
+
+    for (int i = 5; i <= 10; i++) {
+        sum += i;
+        printf("%d까지의 합: %d\n", i, sum);
+    }
+
+    return 0;
+}
+
+//
+
+//10번
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *a = malloc(3 * sizeof(int));
+
+    if (a == NULL) return 1;
+
+    a[0] = 11;
+    a[1] = 33;
+    a[2] = 55;
+
+    printf("합계: %d\n", a[0] + a[1] + a[2]);
+
+    free(a);
+    a = NULL;
+
+    return 0;
+}
+
+//
+
+//11번
+
+#include <stdio.h>
+
+struct S {
+    char *name;
+    int kr, en;
+};
+
+int main(void) {
+    struct S a[3] = {
+        {"J.C. Shim", 80, 90},
+        {"G.D. Hong", 70, 85},
+        {"J.Y. Ko", 95, 90}
+    };
+
+    double total = 0;
+
+    for (int i = 0; i < 3; i++) {
+        double avg = (a[i].kr + a[i].en) / 2.0;
+        printf("%s: %.2f\n", a[i].name, avg);
+        total += avg;
+    }
+
+    printf("전체 평균: %.2f\n", total / 3);
+
+    return 0;
+}
+
+//
